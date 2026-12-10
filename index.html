@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CulturaSD · Prototipo</title><meta name="claude:search" content="Prototipo funcional de una agenda cultural web para museos y casas culturales. Permite buscar eventos, reservar cupos, simular el pago y gestionar eventos y reservas desde paneles de institución y administrador. Diseño claro con acento terracota, al estilo de una cartelera de eventos."><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#fff;color:#1F2937;font-size:14px}
+.unused{position:relative;width:1320px;padding:24px 120px;background:#fff}
+.stage.m{width:900px;padding:24px 255px}
+.frame{border:1px solid #D6D3D1;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.phone{width:390px;border:10px solid #1F2937;border-radius:36px;overflow:hidden;background:#fff}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #EEE}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#1F2937}
+.logo .mk{width:34px;height:34px;border-radius:8px;background:#B8452A;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:7px 6px}
+.logo .mk i{display:block;width:4px;background:#fff;border-radius:1px}
+.logo small{display:block;font-size:10px;font-weight:500;color:#78716C;letter-spacing:.3px}
+.nav{display:flex;gap:26px;font-weight:500;color:#44403C}
+.nav .on{color:#B8452A;border-bottom:2px solid #B8452A;padding-bottom:4px}
+.btn{display:inline-block;background:#B8452A;color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;font-size:14px;text-align:center}
+.btn.o{background:#fff;color:#B8452A;border:1.5px solid #B8452A}
+.btn.g{background:#F5F5F4;color:#44403C}
+.btn.d{background:#1F2937}
+.hero{background:#1F2937;color:#fff;padding:34px 28px 30px}
+.hero h1{font-size:30px;font-weight:800;margin-bottom:6px}
+.hero p{color:#D6D3D1;margin-bottom:18px}
+.search{display:flex;background:#fff;border-radius:10px;padding:6px;gap:6px;max-width:760px}
+.search .f{flex:1;padding:10px 12px;color:#78716C;border-right:1px solid #EEE}
+.search .f:last-of-type{border:none}
+.search .f b{display:block;color:#1F2937;font-size:12px}
+.filters{display:flex;gap:8px;padding:16px 28px;border-bottom:1px solid #EEE;align-items:center;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid #D6D3D1;font-size:13px;color:#44403C;background:#fff}
+.chip.on{background:#1F2937;color:#fff;border-color:#1F2937}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 28px}
+.card{border:1px solid #E7E5E4;border-radius:12px;overflow:hidden;background:#fff}
+.card .img{height:150px;position:relative}
+.tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.95);color:#1F2937;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.price{position:absolute;top:10px;right:10px;background:#B8452A;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.price.free{background:#15803D}
+.card .bd{padding:12px 14px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.meta{font-size:12px;color:#57534E;line-height:1.6}
+.meta .ic{display:inline-block;width:14px;color:#B8452A;font-weight:700}
+.cardft{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid #F0EFEE}
+.share{display:flex;gap:6px}
+.share span{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+.fb{background:#1877F2}.ig{background:#C13584}.wa{background:#25D366}.x{background:#111}
+.cupos{font-size:11px;color:#B45309;font-weight:600}
+.ftr{background:#F5F5F4;padding:18px 28px;display:flex;justify-content:space-between;font-size:12px;color:#57534E}
+.ftr b{color:#1F2937}
+.wrap{padding:26px 28px}
+h2{font-size:22px;font-weight:800;margin-bottom:4px}
+.sub{color:#78716C;margin-bottom:16px}
+.steps{display:flex;gap:0;margin-bottom:22px}
+.st{flex:1;display:flex;align-items:center;gap:8px;color:#A8A29E;font-weight:600;font-size:13px}
+.st .n{width:26px;height:26px;border-radius:50%;border:2px solid #D6D3D1;display:flex;align-items:center;justify-content:center}
+.st.on{color:#1F2937}.st.on .n{background:#B8452A;border-color:#B8452A;color:#fff}
+.st.dn .n{background:#1F2937;border-color:#1F2937;color:#fff}
+.st .ln{flex:1;height:2px;background:#E7E5E4;margin:0 10px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.box{border:1px solid #E7E5E4;border-radius:12px;padding:18px}
+.box h4{font-size:15px;font-weight:700;margin-bottom:12px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:12px;font-weight:600;color:#44403C;margin-bottom:5px}
+.inp{border:1px solid #D6D3D1;border-radius:8px;padding:10px 12px;color:#78716C;background:#fff}
+.inp.fill{color:#1F2937}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.qty{display:flex;align-items:center;gap:0;border:1px solid #D6D3D1;border-radius:8px;width:max-content}
+.qty span{padding:9px 16px;font-weight:700}
+.qty .b{background:#F5F5F4}
+.sumr{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#44403C}
+.sumr.t{border-top:1px solid #E7E5E4;margin-top:6px;padding-top:10px;font-weight:800;font-size:16px;color:#1F2937}
+.note{font-size:12px;color:#57534E;background:#F5F5F4;border-radius:8px;padding:10px 12px}
+.ok{width:64px;height:64px;border-radius:50%;background:#15803D;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.side{display:grid;grid-template-columns:210px 1fr;min-height:640px}
+.sb{background:#1F2937;color:#D6D3D1;padding:20px 14px}
+.sb .logo{color:#fff;margin-bottom:24px;font-size:17px}
+.sb a{display:block;padding:10px 12px;border-radius:8px;margin-bottom:4px;font-weight:500}
+.sb a.on{background:#B8452A;color:#fff}
+.main{background:#FAFAF9;padding:22px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid #E7E5E4;border-radius:12px;padding:14px}
+.kpi small{color:#78716C;font-size:12px}.kpi b{display:block;font-size:24px;margin-top:4px}
+.kpi em{font-style:normal;font-size:11px;color:#15803D;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:#78716C;font-weight:600;font-size:12px;padding:9px 10px;border-bottom:1px solid #E7E5E4;background:#fff}
+td{padding:10px;border-bottom:1px solid #F0EFEE;background:#fff}
+.bdg{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.b-ok{background:#DCFCE7;color:#166534}.b-pe{background:#FEF3C7;color:#92400E}.b-ca{background:#FEE2E2;color:#991B1B}.b-as{background:#DBEAFE;color:#1E40AF}.b-dr{background:#F5F5F4;color:#57534E}
+.bar{height:8px;border-radius:4px;background:#E7E5E4;overflow:hidden;width:110px;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:#B8452A}
+.tog{width:38px;height:22px;border-radius:999px;background:#15803D;position:relative;display:inline-block;vertical-align:middle}
+.tog:after{content:'';position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.up{border:2px dashed #D6D3D1;border-radius:10px;padding:22px;text-align:center;color:#78716C;font-size:13px}
+.tabs{display:flex;border-bottom:1px solid #E7E5E4;margin-bottom:18px}
+.tabs div{flex:1;text-align:center;padding:12px;font-weight:600;color:#78716C}
+.tabs .on{color:#B8452A;border-bottom:2px solid #B8452A}
+.unused2{position:absolute;left:0;top:0;pointer-events:none}
+.unused3{position:absolute;width:40px;height:40px;border-radius:50%;background:#A42526;color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:Inter}
+
+body{background:#F5F5F4}
+#app{max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 0 1px #E7E5E4}
+a{color:#B8452A;text-decoration:none;cursor:pointer}
+.logo{text-decoration:none}.logo.light{color:#fff}.logo.light small{color:#E7E5E4}
+.nav a{color:#44403C;font-weight:500}.nav a.on{color:#B8452A;border-bottom:2px solid #B8452A;padding-bottom:4px}
+.btn{cursor:pointer;user-select:none;border:none;text-decoration:none}.btn.sm{padding:6px 12px;font-size:12px}.btn.block{display:block}
+.btn:hover{filter:brightness(.95)}
+.search input{flex:1;border:none;outline:none;font:inherit;padding:10px 12px;font-size:15px}
+.chip{cursor:pointer}.card .img{cursor:pointer}.share span{cursor:pointer}
+input,select,textarea{width:100%;border:1px solid #D6D3D1;border-radius:8px;padding:10px 12px;font:inherit;color:#1F2937;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#B8452A;box-shadow:0 0 0 3px rgba(184,69,42,.12)}
+textarea{height:70px;resize:vertical}
+.sw{display:flex;align-items:center;gap:8px;font-weight:600;padding-top:8px}.sw input{width:18px;height:18px}
+.back{font-weight:600;font-size:13px}
+.det{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:12px}
+.detimg{position:relative;border-radius:12px;overflow:hidden}
+.info{font-size:14px;line-height:2;border:1px solid #E7E5E4;border-radius:10px;padding:8px 14px;margin-top:6px}
+.rowsb{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:5px}
+.desc{font-size:14px;color:#44403C;margin-top:14px;line-height:1.55}
+.err{color:#B91C1C;font-size:13px;font-weight:600;margin-top:10px;min-height:1px}
+.empty{padding:60px 20px;text-align:center;color:#78716C}
+.ok.pend{background:#B45309}
+.conf{text-align:left;display:grid;grid-template-columns:1fr 170px;gap:20px;align-items:center}
+.code{font-size:28px;font-weight:800;letter-spacing:2px;color:#B8452A;margin-bottom:10px}
+.link{color:#B8452A;font-weight:600;cursor:pointer;font-size:12px}
+.loginpg{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.lart{position:relative;overflow:hidden;background:#312E81}.lart svg{position:absolute;inset:0;height:100%}
+.lt{position:absolute;left:28px;top:26px}.lb{position:absolute;left:28px;bottom:28px;right:28px;color:#fff;font-size:24px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.lform{padding:50px 48px}.tabs div{cursor:pointer}
+.demo{margin-top:20px;font-size:12px;background:#F5F5F4;border-radius:8px;padding:12px;color:#44403C;line-height:1.9}.demo div{cursor:pointer;color:#B8452A}
+.userbox{position:relative}.menu{display:none;position:absolute;right:0;top:44px;background:#fff;border:1px solid #E7E5E4;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:200px;z-index:10;padding:6px}
+.menu.open{display:block}.menu a{display:block;padding:9px 12px;color:#1F2937;border-radius:6px}.menu a:hover{background:#F5F5F4}
+.side{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.sb a{color:#D6D3D1;cursor:pointer}.sb .logo{margin-bottom:24px}
+.ncols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.acols{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+.catrow{padding:7px 0;border-bottom:1px solid #F0EFEE}
+.main input,.main select{width:auto;min-width:160px}.main .fld input,.main .fld select,.main .box>input,.main .acols input{width:100%}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1F2937;color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:50;animation:t .2s}
+@keyframes t{from{opacity:0;transform:translate(-50%,10px)}}
+@media(max-width:760px){.nav{display:none}.grid{grid-template-columns:1fr}.det,.cols,.ncols,.acols,.loginpg,.conf{grid-template-columns:1fr}.lart{min-height:200px}.side{grid-template-columns:1fr}.sb{display:flex;flex-wrap:wrap;gap:4px}.kpis{grid-template-columns:1fr 1fr}.hero h1{font-size:24px}.filters{overflow-x:auto;flex-wrap:nowrap}.wrap{padding:18px}table{font-size:12px}}
+.sb .logo small{display:none}
+@media(max-width:760px){.hdr{padding:10px 14px}.logo{font-size:17px}.logo small{display:none}.logo .mk{width:30px;height:30px}.hdr .btn{padding:7px 12px;font-size:12px}.detimg svg{height:220px}}
+@media print{.hdr,.btn,.ftr{display:none}}
+</style></head><body><div id="app"></div><script>// ===== CulturaSD · prototipo =====
+const $=s=>document.querySelector(s);
+const PAL=[['#B8452A','#F2C14E','#1F2937'],['#1E3A8A','#60A5FA','#F5F5F4'],['#14532D','#86EFAC','#FDE68A'],['#7C2D12','#FDBA74','#FEF3C7'],['#312E81','#A78BFA','#F9A8D4'],['#0F766E','#5EEAD4','#FDE68A'],['#9F1239','#FDA4AF','#FFF1F2']];
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280;};}
+function art(i,h=150,w=400){const [a,b,c]=PAL[i%PAL.length];const r=rnd(i+3);let sh='';for(let k=0;k<5;k++){const x=Math.floor(r()*w),y=Math.floor(r()*h),s=30+Math.floor(r()*80),col=[b,c,a][k%3];sh+=k%2==0?`<circle cx="${x}" cy="${y}" r="${s/2}" fill="${col}" opacity=".85"/>`:`<rect x="${x-s/2}" y="${y-s/3}" width="${s}" height="${s*2/3}" rx="6" fill="${col}" opacity=".8" transform="rotate(${Math.floor(r()*50-25)} ${x} ${y})"/>`;}return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><rect width="${w}" height="${h}" fill="${a}"/>${sh}</svg>`;}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>n==0?'Gratis':'RD$'+Number(n).toLocaleString('es-DO');
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+function fdate(d){const x=new Date(d+'T00:00');return `${DIAS[x.getDay()]} ${x.getDate()} ${MESES[x.getMonth()]}`;}
+function fhora(h){let [H,M]=h.split(':').map(Number);const ap=H>=12?'p. m.':'a. m.';H=H%12||12;return `${H}:${String(M).padStart(2,'0')} ${ap}`;}
+const CATS0=['Exposición','Taller','Visita guiada','Concierto','Conferencia','Cine','Infantil'];
+function seed(){return {
+ cats:CATS0.slice(),
+ users:[{id:1,rol:'Visitante',correo:'ana@correo.com',pass:'1234',nombre:'Ana',apellido:'Martínez',tel:'809-555-0123',nac:'1998-03-14'},
+        {id:2,rol:'Institución',correo:'mam@museo.do',pass:'1234',inst:1},
+        {id:3,rol:'Administrador',correo:'admin@culturasd.do',pass:'1234'}],
+ insts:[{id:1,nombre:'Museo de Arte Moderno',tipo:'Museo',sector:'Plaza de la Cultura',plan:'Institucional',estado:'Activa'},
+        {id:2,nombre:'Museo de las Casas Reales',tipo:'Museo',sector:'Ciudad Colonial',plan:'Gratuito',estado:'Activa'},
+        {id:3,nombre:'Centro Cultural de España',tipo:'Centro cultural',sector:'Ciudad Colonial',plan:'Institucional',estado:'Activa'},
+        {id:4,nombre:'Museo del Hombre Dominicano',tipo:'Museo',sector:'Plaza de la Cultura',plan:'Gratuito',estado:'Activa'},
+        {id:5,nombre:'Museo Infantil Trampolín',tipo:'Museo',sector:'Ciudad Colonial',plan:'Gratuito',estado:'Activa'},
+        {id:6,nombre:'Casa de la Cultura de Gazcue',tipo:'Casa de la cultura',sector:'Gazcue',plan:'Gratuito',estado:'Pendiente'}],
+ events:[
+  {id:1,inst:1,cat:'Taller',titulo:'Taller de grabado en linóleo',fecha:'2026-12-12',hi:'10:00',hf:'12:30',lugar:'Plaza de la Cultura, Sala 2',cap:25,ocup:17,precio:200,req:'Mayores de 12 años · Materiales incluidos',desc:'Aprende las técnicas básicas del grabado en linóleo con artistas del museo. Cada participante se lleva su estampa.',estado:'Publicado',img:0},
+  {id:2,inst:2,cat:'Visita guiada',titulo:'Visita guiada por la Ciudad Colonial',fecha:'2026-12-13',hi:'09:00',hf:'11:00',lugar:'Ciudad Colonial',cap:30,ocup:10,precio:0,req:'Usar calzado cómodo',desc:'Recorrido por las calles y monumentos de la primera ciudad de América, guiado por especialistas del museo.',estado:'Publicado',img:1},
+  {id:3,inst:3,cat:'Concierto',titulo:'Noche de jazz en el patio',fecha:'2026-12-18',hi:'20:00',hf:'22:00',lugar:'Ciudad Colonial',cap:120,ocup:75,precio:350,req:'Mayores de 16 años',desc:'Concierto al aire libre con músicos de jazz dominicanos en el patio del centro cultural.',estado:'Publicado',img:2},
+  {id:4,inst:4,cat:'Exposición',titulo:'Exposición: Arte taíno',fecha:'2026-12-10',hi:'09:00',hf:'17:00',lugar:'Plaza de la Cultura',cap:200,ocup:40,precio:100,req:'Ninguno',desc:'Muestra de piezas arqueológicas taínas de la colección del museo. Disponible hasta el 31 de enero.',estado:'Publicado',img:3},
+  {id:5,inst:3,cat:'Cine',titulo:'Cine bajo las estrellas',fecha:'2026-12-19',hi:'19:00',hf:'21:00',lugar:'Ciudad Colonial',cap:80,ocup:20,precio:0,req:'Traer cojín o silla',desc:'Proyección de cine dominicano al aire libre.',estado:'Publicado',img:4},
+  {id:6,inst:5,cat:'Infantil',titulo:'Cuentacuentos para niños',fecha:'2026-12-20',hi:'11:00',hf:'12:00',lugar:'Ciudad Colonial',cap:20,ocup:8,precio:150,req:'Niños de 4 a 10 años con un adulto',desc:'Narración de cuentos dominicanos con actividades de dibujo.',estado:'Publicado',img:5},
+  {id:7,inst:1,cat:'Conferencia',titulo:'Conversatorio con artistas',fecha:'2026-12-17',hi:'18:00',hf:'19:30',lugar:'Plaza de la Cultura, Auditorio',cap:60,ocup:54,precio:0,req:'Ninguno',desc:'Conversatorio con los artistas de la exposición temporal.',estado:'Publicado',img:6}],
+ res:[{code:'CSD-3M81TA',ev:1,user:0,nombre:'Luis Peña',qty:1,fecha:'2026-12-10 11:40',total:225,estado:'Asistió'},
+      {code:'CSD-9P27XC',ev:1,user:0,nombre:'Carla Rosario',qty:3,fecha:'2026-12-09 20:05',total:625,estado:'Confirmada'},
+      {code:'CSD-4R55LD',ev:1,user:0,nombre:'José Almonte',qty:2,fecha:'2026-12-09 16:51',total:425,estado:'Pendiente de pago'},
+      {code:'CSD-1H09BV',ev:1,user:0,nombre:'María Reyes',qty:1,fecha:'2026-12-08 09:17',total:225,estado:'Cancelada'}],
+ session:null, nextId:100};}
+let DB;
+function load(){try{const s=localStorage.getItem('culturasd');DB=s?JSON.parse(s):seed();}catch(e){DB=seed();}}
+function save(){try{localStorage.setItem('culturasd',JSON.stringify(DB));}catch(e){}}
+function reset(){DB=seed();save();toast('Datos de demostración restablecidos');go('#/');}
+const me=()=>DB.session?DB.users.find(u=>u.id==DB.session):null;
+const inst=id=>DB.insts.find(i=>i.id==id);
+const ev=id=>DB.events.find(e=>e.id==id);
+const cupos=e=>e.cap-e.ocup;
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+function go(h){if(location.hash===h)render();else location.hash=h;}
+const LOGO='<a href="#/" class="logo"><div class="mk"><i style="height:14px"></i><i style="height:18px"></i><i style="height:14px"></i></div><div>CulturaSD<small>AGENDA CULTURAL DE SANTO DOMINGO</small></div></a>';
+const SH=(e)=>`<div class="share"><span class="fb" onclick="shareEv(${e.id},'Facebook')">f</span><span class="ig" onclick="shareEv(${e.id},'Instagram')">ig</span><span class="wa" onclick="shareEv(${e.id},'WhatsApp')">w</span></div>`;
+function shareEv(id,red){toast(`Enlace del evento listo para compartir en ${red}`);}
+function header(active){const u=me();let right=u?`<span class="userbox"><span class="btn g" onclick="toggleMenu()">Hola, ${esc(u.nombre||u.correo.split('@')[0])} ▾</span><div class="menu" id="umenu">${u.rol=='Institución'?'<a href="#/inst">Panel de la institución</a>':''}${u.rol=='Administrador'?'<a href="#/admin">Administración</a>':''}${u.rol=='Visitante'?'<a href="#/mis-reservas">Mis reservas</a>':''}<a onclick="logout()">Cerrar sesión</a></div></span>`:'<a class="btn o" href="#/login">Iniciar sesión</a>';
+ const items=[['Inicio','#/'],['Eventos','#/'],['Mis reservas','#/mis-reservas']];
+ if(u&&u.rol=='Institución')items.push(['Mi institución','#/inst']); if(u&&u.rol=='Administrador')items.push(['Administración','#/admin']);
+ return `<div class="hdr">${LOGO}<div class="nav">${items.map(([n,h])=>`<a href="${h}" class="${n==active?'on':''}">${n}</a>`).join('')}</div>${right}</div>`;}
+function toggleMenu(){$('#umenu').classList.toggle('open');}
+function logout(){DB.session=null;save();toast('Sesión cerrada');go('#/');}
+function card(e){const i=inst(e.inst);return `<div class="card"><div class="img" onclick="go('#/evento/${e.id}')">${art(e.img)}<span class="tag">${e.cat}</span><span class="price ${e.precio==0?'free':''}">${money(e.precio)}</span></div><div class="bd"><h3>${esc(e.titulo)}</h3><div class="meta"><div>${esc(i.nombre)}</div><div><span class="ic">◷</span>${fdate(e.fecha)} · ${fhora(e.hi)}</div><div><span class="ic">⌖</span>${esc(e.lugar)}</div><div class="cupos">${cupos(e)>0?`Quedan ${cupos(e)} cupos`:'Agotado'}</div></div></div><div class="cardft">${SH(e)}<a class="btn sm" href="#/evento/${e.id}">Ver detalles</a></div></div>`;}
+let F={q:'',cat:'Todos',gratis:false};
+function vInicio(){const list=DB.events.filter(e=>e.estado=='Publicado'&&inst(e.inst).estado=='Activa').filter(e=>F.cat=='Todos'||e.cat==F.cat).filter(e=>!F.gratis||e.precio==0).filter(e=>{const q=F.q.toLowerCase();return !q||(e.titulo+' '+inst(e.inst).nombre+' '+e.cat).toLowerCase().includes(q);}).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ return `${header('Inicio')}<div class="hero"><h1>Descubre la cultura de Santo Domingo</h1><p>Exposiciones, talleres, conciertos y visitas guiadas de museos y casas culturales en un solo lugar.</p>
+ <div class="search"><input id="q" placeholder="Busca un evento, artista o institución" value="${esc(F.q)}" oninput="F.q=this.value;refreshGrid()"><span class="btn" onclick="refreshGrid()">Buscar</span></div></div>
+ <div class="filters"><b style="margin-right:6px;font-size:13px">Categorías:</b>${['Todos',...DB.cats].map(c=>`<span class="chip ${F.cat==c?'on':''}" onclick="F.cat='${c}';render()">${c}</span>`).join('')}<span style="flex:1"></span><span class="chip ${F.gratis?'on':''}" onclick="F.gratis=!F.gratis;render()">Solo gratis</span></div>
+ <div id="grid">${gridHtml(list)}</div>${footer()}`;}
+function gridHtml(list){return list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">No hay eventos que coincidan con tu búsqueda.</div>';}
+function refreshGrid(){const el=$('#grid');const keep=F.q;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(keep.length,keep.length);}}
+function footer(){return `<div class="ftr"><div><b>CulturaSD</b> · Agenda cultural de Santo Domingo<br>Prototipo académico · Proyecto Final ITLA 2026-C-3</div><div style="text-align:right">¿Eres una institución? <a href="#/login"><b>Publica tus eventos</b></a><br><a onclick="reset()" style="cursor:pointer">Restablecer datos de demostración</a></div></div>`;}
+function vEvento(id){const e=ev(id);if(!e)return notFound();const i=inst(e.inst);const pct=Math.round(e.ocup/e.cap*100);
+ return `${header('Eventos')}<div class="wrap"><a href="#/" class="back">← Volver a eventos</a><div class="det"><div class="detimg">${art(e.img,320,560)}<span class="tag">${e.cat}</span></div>
+ <div><h2>${esc(e.titulo)}</h2><div class="sub">${esc(i.nombre)}</div><div class="meta info"><div><span class="ic">◷</span><b>${fdate(e.fecha)}</b> · ${fhora(e.hi)} – ${fhora(e.hf)}</div><div><span class="ic">$</span><b>${money(e.precio)}</b>${e.precio?' por persona':''}</div><div><span class="ic">!</span>${esc(e.req)}</div><div><span class="ic">⌖</span>${esc(e.lugar)}</div></div>
+ <div style="margin-top:14px"><div class="rowsb"><b>Cupos disponibles</b><span>${cupos(e)} de ${e.cap}</span></div><div class="bar" style="width:100%"><i style="width:${pct}%"></i></div></div>
+ <p class="desc">${esc(e.desc)}</p><div class="rowsb" style="margin-top:12px"><span style="font-size:12px;font-weight:600">Compartir</span>${SH(e)}</div>
+ ${cupos(e)>0?`<a class="btn block" href="#/reservar/${e.id}" style="margin-top:16px">Reservar cupo</a>`:'<div class="note" style="margin-top:16px">Este evento ya no tiene cupos disponibles.</div>'}</div></div></div>`;}
+let R=null; // reserva en curso
+function needLogin(next){toast('Inicia sesión como visitante para reservar');DB.after=next;save();go('#/login');}
+function vReservar(id){const e=ev(id);const u=me();if(!u||u.rol!='Visitante'){needLogin('#/reservar/'+id);return '';}
+ if(!R||R.ev!=e.id)R={ev:e.id,qty:1,nombre:u.nombre,apellido:u.apellido,correo:u.correo,tel:u.tel||'',nac:u.nac||''};
+ return `${header('Eventos')}<div class="wrap"><a href="#/evento/${e.id}" class="back">← Volver al evento</a><h2 style="margin-top:8px">Reservar cupo</h2><div class="sub">Completa tus datos para reservar.</div>${steps(1,e.precio>0)}
+ <div class="cols"><div><div class="box"><h4>Datos del visitante</h4><div class="row2">${inp('Nombre','nombre')}${inp('Apellido','apellido')}</div><div class="row2">${inp('Correo electrónico','correo','email')}${inp('Teléfono','tel')}</div><div class="row2">${inp('Fecha de nacimiento','nac','date')}<div></div></div></div>
+ <div class="box" style="margin-top:16px"><h4>Cantidad de personas</h4><div style="display:flex;align-items:center;gap:16px"><div class="qty"><span class="b" onclick="setQty(-1)">−</span><span id="qty">${R.qty}</span><span class="b" onclick="setQty(1)">+</span></div><span style="font-size:13px;color:#57534E">Quedan <b>${cupos(e)} cupos</b>. Máximo 4 por reserva.</span></div></div>
+ <div class="note" style="margin-top:16px">Requisitos: ${esc(e.req)}. Al confirmar aceptas las condiciones de cancelación del evento.</div><div id="err" class="err"></div>
+ <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><a class="btn g" href="#/evento/${e.id}">Cancelar</a><span class="btn" onclick="continuar()">${e.precio>0?'Continuar al pago':'Confirmar reserva'}</span></div></div>
+ <div id="resumen">${resumen(e)}</div></div></div>`;}
+function inp(l,k,t='text'){return `<div class="fld"><label>${l}</label><input type="${t}" value="${esc(R[k])}" oninput="R['${k}']=this.value"></div>`;}
+function setQty(d){const e=ev(R.ev);R.qty=Math.max(1,Math.min(4,cupos(e),R.qty+d));$('#qty').textContent=R.qty;$('#resumen').innerHTML=resumen(e);}
+const CARGO=25;
+function totals(e,q){const ent=e.precio*q;const cargo=e.precio>0?CARGO:0;return {ent,cargo,total:ent+cargo};}
+function resumen(e){const t=totals(e,R.qty);return `<div class="box" style="padding:0;overflow:hidden">${art(e.img,110,400)}<div style="padding:14px 16px"><h4 style="margin-bottom:6px">${esc(e.titulo)}</h4><div class="meta"><div>${esc(inst(e.inst).nombre)}</div><div><span class="ic">◷</span>${fdate(e.fecha)} · ${fhora(e.hi)}</div><div><span class="ic">⌖</span>${esc(e.lugar)}</div></div>
+ <div style="margin-top:10px"><div class="sumr"><span>Entradas (${R.qty} × ${money(e.precio)})</span><span>${money(t.ent)}</span></div><div class="sumr"><span>Cargo por servicio</span><span>${t.cargo?money(t.cargo):'—'}</span></div><div class="sumr t"><span>Total</span><span>${money(t.total)}</span></div></div></div></div>`;}
+function steps(n,paid){const s=paid?['Datos de la reserva','Pago','Confirmación']:['Datos de la reserva','Confirmación'];return `<div class="steps">${s.map((t,i)=>`<div class="st ${i+1==n?'on':i+1<n?'dn':''}"><span class="n">${i+1}</span>${t}${i<s.length-1?'<span class="ln"></span>':''}</div>`).join('')}</div>`;}
+function continuar(){const e=ev(R.ev);const err=[];if(!R.nombre.trim())err.push('el nombre');if(!/^\S+@\S+\.\S+$/.test(R.correo))err.push('un correo válido');if(!/^[\d-]{10,12}$/.test(R.tel))err.push('un teléfono válido');
+ if(err.length){$('#err').textContent='Falta '+err.join(', ')+'.';return;}
+ if(cupos(e)<R.qty){$('#err').textContent='No hay cupos suficientes.';return;}
+ if(e.precio>0)go('#/pago');else confirmar(null);}
+let P={metodo:'Tarjeta',nombre:'',num:'',venc:'',cvv:''};
+function vPago(){if(!R)return go('#/'),'';const e=ev(R.ev);const t=totals(e,R.qty);
+ return `${header('Eventos')}<div class="wrap"><a href="#/reservar/${e.id}" class="back">← Volver a los datos</a><h2 style="margin-top:8px">Pago de la reserva</h2><div class="sub">El pago se procesa a través de una pasarela segura.</div>${steps(2,true)}
+ <div class="cols"><div><div class="box"><h4>Método de pago</h4><div style="display:flex;gap:10px">${['Tarjeta','Transferencia'].map(m=>`<span class="chip ${P.metodo==m?'on':''}" onclick="P.metodo='${m}';render()">${m=='Tarjeta'?'Tarjeta de crédito o débito':'Transferencia bancaria'}</span>`).join('')}</div></div>
+ ${P.metodo=='Tarjeta'?`<div class="box" style="margin-top:16px"><h4>Datos de la tarjeta</h4><div class="fld"><label>Nombre en la tarjeta</label><input value="${esc(P.nombre)}" oninput="P.nombre=this.value"></div><div class="fld"><label>Número de la tarjeta</label><input inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" value="${esc(P.num)}" oninput="P.num=this.value"></div><div class="row2"><div class="fld"><label>Vencimiento</label><input placeholder="MM/AA" maxlength="5" value="${esc(P.venc)}" oninput="P.venc=this.value"></div><div class="fld"><label>CVV</label><input maxlength="4" placeholder="•••" value="${esc(P.cvv)}" oninput="P.cvv=this.value"></div></div></div>`
+ :`<div class="box" style="margin-top:16px"><h4>Datos para la transferencia</h4><div class="meta" style="font-size:13px"><div>Banco: Banco de demostración · Cuenta: 000-000000-0</div><div>Referencia: tu código de reserva. La reserva queda <b>pendiente</b> hasta validar el pago.</div></div></div>`}
+ <div class="note" style="margin-top:16px">🔒 Prototipo: no se realiza ningún cobro real. En el sistema final, la pasarela procesa la tarjeta y CulturaSD solo guarda la referencia de la transacción.</div><div id="err" class="err"></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:16px"><span class="btn" onclick="pagar()">${P.metodo=='Tarjeta'?'Pagar '+money(t.total):'Registrar transferencia'}</span></div></div>${resumen(e)}</div></div>`;}
+function pagar(){if(P.metodo=='Tarjeta'){const n=P.num.replace(/\s/g,'');const err=[];if(!P.nombre.trim())err.push('el nombre');if(!/^\d{16}$/.test(n))err.push('un número de 16 dígitos');if(!/^(0[1-9]|1[0-2])\/\d\d$/.test(P.venc))err.push('el vencimiento (MM/AA)');if(!/^\d{3,4}$/.test(P.cvv))err.push('el CVV');if(err.length){$('#err').textContent='Revisa '+err.join(', ')+'.';return;}
+ confirmar('AUT-'+Math.floor(100000+Math.random()*899999));}else confirmar(null,true);}
+function code(){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='CSD-';for(let i=0;i<6;i++)c+=ch[Math.floor(Math.random()*ch.length)];return c;}
+function confirmar(ref,pend){const e=ev(R.ev);const t=totals(e,R.qty);const c=code();const now=new Date();
+ DB.res.unshift({code:c,ev:e.id,user:DB.session,nombre:R.nombre+' '+R.apellido,qty:R.qty,fecha:now.toISOString().slice(0,16).replace('T',' '),total:t.total,estado:pend?'Pendiente de pago':'Confirmada',ref});
+ e.ocup+=R.qty;R=null;P={metodo:'Tarjeta',nombre:'',num:'',venc:'',cvv:''};save();go('#/confirmacion/'+c);}
+function qr(text){let h=0;for(const ch of text)h=(h*31+ch.charCodeAt(0))>>>0;const r=rnd(h%9973);let s='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const fin=f&&((x%14==0||x%14==6||y%14==0||y%14==6)||((x%14)>=2&&(x%14)<=4&&(y%14)>=2&&(y%14)<=4));if(f?fin:r()<.5)s+=`<rect x="${x*6}" y="${y*6}" width="6" height="6" fill="#1F2937"/>`;}return `<svg width="150" height="150" viewBox="-6 -6 138 138"><rect x="-6" y="-6" width="138" height="138" fill="#fff"/>${s}</svg>`;}
+function vConf(c){const r=DB.res.find(x=>x.code==c);if(!r)return notFound();const e=ev(r.ev);const u=me();
+ return `${header('Mis reservas')}<div class="wrap" style="max-width:820px;margin:0 auto;text-align:center"><div class="ok ${r.estado=='Confirmada'?'':'pend'}">${r.estado=='Confirmada'?'✓':'…'}</div><h2>${r.estado=='Confirmada'?'¡Reserva confirmada!':'Reserva registrada, pendiente de pago'}</h2><div class="sub">Enviamos el comprobante a ${esc(u?u.correo:'tu correo')}</div>
+ <div class="box conf"><div><div style="font-size:12px;color:#78716C">Código de reserva</div><div class="code">${r.code}</div><div class="meta" style="font-size:13px"><div><b>${esc(e.titulo)}</b> · ${esc(inst(e.inst).nombre)}</div><div><span class="ic">◷</span>${fdate(e.fecha)} · ${fhora(e.hi)}</div><div><span class="ic">⌖</span>${esc(e.lugar)}</div><div>${r.qty} persona${r.qty>1?'s':''} · Total ${money(r.total)}</div></div></div>
+ <div style="text-align:center">${qr(r.code)}<div style="font-size:11px;color:#78716C">Presenta este código al llegar</div></div></div>
+ <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap"><span class="btn o" onclick="toast('Comprobante enviado a tu correo (simulado)')">Enviar comprobante</span><span class="btn o" onclick="toast('Evento agregado al calendario')">Agregar al calendario</span><span class="btn o" onclick="shareEv(${e.id},'WhatsApp')">Compartir</span></div>
+ <div style="margin-top:12px"><a class="btn" href="#/mis-reservas">Ir a mis reservas</a></div></div>`;}
+function vMis(){const u=me();if(!u){needLogin('#/mis-reservas');return '';}if(u.rol!='Visitante')return `${header('Mis reservas')}<div class="wrap"><div class="empty">Esta sección es para visitantes.</div></div>`;
+ const list=DB.res.filter(r=>r.user==u.id);
+ return `${header('Mis reservas')}<div class="wrap"><h2>Mis reservas</h2><div class="sub">Historial de tus reservas.</div>${list.length?`<div class="box" style="padding:6px"><table><tr><th>Código</th><th>Evento</th><th>Fecha</th><th>Personas</th><th>Total</th><th>Estado</th><th></th></tr>${list.map(r=>{const e=ev(r.ev);return `<tr><td><a href="#/confirmacion/${r.code}"><b>${r.code}</b></a></td><td>${esc(e.titulo)}</td><td>${fdate(e.fecha)}</td><td>${r.qty}</td><td>${money(r.total)}</td><td>${badge(r.estado)}</td><td>${r.estado=='Confirmada'||r.estado=='Pendiente de pago'?`<span class="link" onclick="cancelar('${r.code}')">Cancelar</span>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty">Todavía no tienes reservas. <a href="#/">Explora la agenda</a>.</div>'}</div>`;}
+function cancelar(c){const r=DB.res.find(x=>x.code==c);if(!confirm2('¿Cancelar la reserva '+c+'?'))return;r.estado='Cancelada';ev(r.ev).ocup-=r.qty;save();toast('Reserva cancelada; los cupos quedaron libres');render();}
+function confirm2(m){return true;}
+function badge(s){const m={'Confirmada':'b-ok','Asistió':'b-as','Pendiente de pago':'b-pe','Cancelada':'b-ca','Publicado':'b-ok','Borrador':'b-dr','Activa':'b-ok','Pendiente':'b-pe'};return `<span class="bdg ${m[s]||'b-dr'}">${s}</span>`;}
+let L={tab:'login',correo:'',pass:'',nombre:'',apellido:'',tipo:'Visitante',inst:''};
+function vLogin(){return `<div class="loginpg"><div class="lart">${art(4,640,520)}<div class="lt">${LOGO.replace('class="logo"','class="logo light"')}</div><div class="lb">Toda la agenda cultural del Distrito Nacional, en un solo lugar.</div></div>
+ <div class="lform"><div class="tabs"><div class="${L.tab=='login'?'on':''}" onclick="L.tab='login';render()">Iniciar sesión</div><div class="${L.tab=='reg'?'on':''}" onclick="L.tab='reg';render()">Crear cuenta</div></div>
+ ${L.tab=='login'?`<div class="fld"><label>Correo electrónico</label><input id="lc" type="email" value="${esc(L.correo)}" oninput="L.correo=this.value"></div><div class="fld"><label>Contraseña</label><input id="lp" type="password" value="${esc(L.pass)}" oninput="L.pass=this.value" onkeydown="if(event.key=='Enter')login()"></div><div id="err" class="err"></div><div class="btn block" onclick="login()">Iniciar sesión</div>
+ <div class="demo"><b>Cuentas de prueba</b> (contraseña 1234)<div onclick="fill('ana@correo.com')">Visitante: ana@correo.com</div><div onclick="fill('mam@museo.do')">Institución: mam@museo.do</div><div onclick="fill('admin@culturasd.do')">Administrador: admin@culturasd.do</div></div>`
+ :`<div class="fld"><label>Tipo de cuenta</label><div style="display:flex;gap:8px">${['Visitante','Institución'].map(t=>`<span class="chip ${L.tipo==t?'on':''}" onclick="L.tipo='${t}';render()">${t}</span>`).join('')}</div></div>
+ ${L.tipo=='Institución'?`<div class="fld"><label>Nombre de la institución</label><input value="${esc(L.inst)}" oninput="L.inst=this.value"></div>`:`<div class="row2"><div class="fld"><label>Nombre</label><input value="${esc(L.nombre)}" oninput="L.nombre=this.value"></div><div class="fld"><label>Apellido</label><input value="${esc(L.apellido)}" oninput="L.apellido=this.value"></div></div>`}
+ <div class="fld"><label>Correo electrónico</label><input type="email" value="${esc(L.correo)}" oninput="L.correo=this.value"></div><div class="fld"><label>Contraseña (mínimo 4 caracteres)</label><input type="password" value="${esc(L.pass)}" oninput="L.pass=this.value"></div><div id="err" class="err"></div><div class="btn block" onclick="registrar()">${L.tipo=='Institución'?'Solicitar registro':'Crear cuenta'}</div>`}
+ <div style="text-align:center;margin-top:16px"><a href="#/">← Volver a la agenda</a></div></div></div>`;}
+function fill(c){L.correo=c;L.pass='1234';render();}
+function login(){const u=DB.users.find(x=>x.correo.toLowerCase()==L.correo.trim().toLowerCase()&&x.pass==L.pass);if(!u){$('#err').textContent='Correo o contraseña incorrectos.';return;}
+ if(u.rol=='Institución'&&inst(u.inst).estado!='Activa'){$('#err').textContent='Tu institución está pendiente de aprobación por el administrador.';return;}
+ DB.session=u.id;const nx=DB.after;DB.after=null;save();L={tab:'login',correo:'',pass:'',nombre:'',apellido:'',tipo:'Visitante',inst:''};toast('Bienvenido(a)');
+ go(nx||(u.rol=='Institución'?'#/inst':u.rol=='Administrador'?'#/admin':'#/'));}
+function registrar(){const err=[];if(!/^\S+@\S+\.\S+$/.test(L.correo))err.push('un correo válido');if(L.pass.length<4)err.push('una contraseña de 4 caracteres o más');if(DB.users.some(u=>u.correo.toLowerCase()==L.correo.toLowerCase()))err.push('otro correo (ese ya existe)');
+ if(L.tipo=='Visitante'&&!L.nombre.trim())err.push('tu nombre');if(L.tipo=='Institución'&&!L.inst.trim())err.push('el nombre de la institución');if(err.length){$('#err').textContent='Ingresa '+err.join(', ')+'.';return;}
+ const id=DB.nextId++;if(L.tipo=='Institución'){const iid=DB.nextId++;DB.insts.push({id:iid,nombre:L.inst,tipo:'Museo',sector:'Distrito Nacional',plan:'Gratuito',estado:'Pendiente'});DB.users.push({id,rol:'Institución',correo:L.correo,pass:L.pass,inst:iid});save();toast('Solicitud enviada. El administrador debe aprobarla.');L.tab='login';render();return;}
+ DB.users.push({id,rol:'Visitante',correo:L.correo,pass:L.pass,nombre:L.nombre,apellido:L.apellido,tel:'',nac:''});DB.session=id;const nx=DB.after;DB.after=null;save();toast('Cuenta creada');go(nx||'#/');}
+// ---- Institución
+function sb(on,items){return `<div class="sb">${LOGO.replace('class="logo"','class="logo light"')}${items.map(([n,h])=>`<a href="${h}" class="${n==on?'on':''}">${n}</a>`).join('')}<a onclick="logout()">Cerrar sesión</a></div>`;}
+const INSTNAV=[['Resumen','#/inst'],['Mis eventos','#/inst/eventos'],['Reservas','#/inst/reservas'],['Ver agenda pública','#/']];
+function guard(rol){const u=me();if(!u||u.rol!=rol){toast('Inicia sesión con una cuenta de '+rol.toLowerCase());go('#/login');return null;}return u;}
+function vInst(){const u=guard('Institución');if(!u)return '';const i=inst(u.inst);const evs=DB.events.filter(e=>e.inst==i.id);const rs=DB.res.filter(r=>evs.some(e=>e.id==r.ev));
+ const pub=evs.filter(e=>e.estado=='Publicado').length;const occ=evs.length?Math.round(evs.reduce((s,e)=>s+e.ocup/e.cap,0)/evs.length*100):0;const act=rs.filter(r=>r.estado!='Cancelada');const asis=act.length?Math.round(act.filter(r=>r.estado=='Asistió').length/act.length*100):0;
+ const prox=evs.filter(e=>e.estado=='Publicado').sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ return `<div class="side">${sb('Resumen',INSTNAV)}<div class="main"><div class="top"><div><h2>${esc(i.nombre)}</h2><div class="sub" style="margin:0">Resumen · Plan ${i.plan}</div></div><a class="btn" href="#/inst/nuevo">+ Nuevo evento</a></div>
+ <div class="kpis"><div class="kpi"><small>Eventos publicados</small><b>${pub}</b></div><div class="kpi"><small>Reservas activas</small><b>${act.length}</b></div><div class="kpi"><small>Ocupación promedio</small><b>${occ} %</b></div><div class="kpi"><small>Asistencia registrada</small><b>${asis} %</b></div></div>
+ <div class="box" style="background:#fff;padding:14px"><h4>Próximos eventos</h4><table><tr><th>Evento</th><th>Fecha</th><th>Cupos ocupados</th><th>Precio</th></tr>${prox.map(e=>`<tr><td>${esc(e.titulo)}</td><td>${fdate(e.fecha)}</td><td><span class="bar"><i style="width:${Math.round(e.ocup/e.cap*100)}%"></i></span> ${e.ocup}/${e.cap}</td><td>${money(e.precio)}</td></tr>`).join('')||'<tr><td colspan=4>Sin eventos publicados.</td></tr>'}</table></div></div></div>`;}
+function vInstEventos(){const u=guard('Institución');if(!u)return '';const evs=DB.events.filter(e=>e.inst==u.inst).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ return `<div class="side">${sb('Mis eventos',INSTNAV)}<div class="main"><div class="top"><div><h2>Mis eventos</h2><div class="sub" style="margin:0">${evs.length} eventos registrados</div></div><a class="btn" href="#/inst/nuevo">+ Nuevo evento</a></div>
+ <div class="box" style="background:#fff;padding:6px"><table><tr><th>Evento</th><th>Categoría</th><th>Fecha</th><th>Cupos</th><th>Estado</th><th></th></tr>${evs.map(e=>`<tr><td><b>${esc(e.titulo)}</b></td><td>${e.cat}</td><td>${fdate(e.fecha)} · ${fhora(e.hi)}</td><td>${e.ocup}/${e.cap}</td><td>${badge(e.estado)}</td><td>${e.estado=='Borrador'?`<span class="link" onclick="publicar(${e.id})">Publicar</span>`:`<a href="#/evento/${e.id}">Ver</a>`}</td></tr>`).join('')}</table></div></div></div>`;}
+function publicar(id){ev(id).estado='Publicado';save();toast('Evento publicado en la agenda');render();}
+let N=null;
+function vNuevo(){const u=guard('Institución');if(!u)return '';if(!N)N={titulo:'',cat:'Taller',lugar:'',desc:'',fecha:'2026-12-27',hi:'10:00',hf:'12:00',cap:20,precio:0,res:true,req:''};
+ const pv={id:0,inst:u.inst,cat:N.cat,titulo:N.titulo||'Título del evento',fecha:N.fecha||'2026-12-27',hi:N.hi||'10:00',lugar:N.lugar||'Lugar del evento',cap:+N.cap||0,ocup:0,precio:+N.precio||0,img:DB.events.length%7};
+ const f=(l,k,t='text',ex='')=>`<div class="fld"><label>${l}</label><input type="${t}" value="${esc(N[k])}" oninput="N['${k}']=this.value;prev()" ${ex}></div>`;
+ return `<div class="side">${sb('Mis eventos',INSTNAV)}<div class="main"><div class="top"><div><h2>Nuevo evento</h2><div class="sub" style="margin:0">Completa la información que verá el público.</div></div></div>
+ <div class="ncols"><div><div class="box" style="background:#fff"><h4>Información general</h4>${f('Título del evento *','titulo')}<div class="row2"><div class="fld"><label>Categoría *</label><select onchange="N.cat=this.value;prev()">${DB.cats.map(c=>`<option ${c==N.cat?'selected':''}>${c}</option>`).join('')}</select></div>${f('Lugar o sala *','lugar')}</div><div class="fld"><label>Descripción</label><textarea oninput="N.desc=this.value">${esc(N.desc)}</textarea></div></div>
+ <div class="box" style="background:#fff;margin-top:14px"><h4>Fecha, cupos y costo</h4><div class="row3">${f('Fecha *','fecha','date')}${f('Hora inicio *','hi','time')}${f('Hora fin','hf','time')}</div><div class="row3">${f('Capacidad *','cap','number','min=1')}${f('Precio (RD$)','precio','number','min=0')}<div class="fld"><label>Requiere reserva</label><label class="sw"><input type="checkbox" ${N.res?'checked':''} onchange="N.res=this.checked"> Sí</label></div></div></div>
+ <div class="box" style="background:#fff;margin-top:14px"><h4>Requisitos</h4><input value="${esc(N.req)}" placeholder="Ej.: mayores de 12 años" oninput="N.req=this.value"></div><div id="err" class="err"></div></div>
+ <div><div class="box" style="background:#fff"><h4>Vista previa</h4><div id="prev">${card(pv)}</div></div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><span class="btn g" onclick="guardarEv('Borrador')">Guardar borrador</span><span class="btn" onclick="guardarEv('Publicado')">Publicar evento</span></div></div></div></div></div>`;}
+function prev(){const u=me();const pv={id:0,inst:u.inst,cat:N.cat,titulo:N.titulo||'Título del evento',fecha:N.fecha||'2026-12-27',hi:N.hi||'10:00',lugar:N.lugar||'Lugar del evento',cap:+N.cap||0,ocup:0,precio:+N.precio||0,img:DB.events.length%7};$('#prev').innerHTML=card(pv);}
+function guardarEv(estado){const err=[];if(!N.titulo.trim())err.push('el título');if(!N.lugar.trim())err.push('el lugar');if(!N.fecha)err.push('la fecha');if(!(+N.cap>0))err.push('una capacidad mayor que 0');if(+N.precio<0)err.push('un precio válido');if(N.hf&&N.hi&&N.hf<=N.hi)err.push('una hora de fin posterior al inicio');
+ if(err.length){$('#err').textContent='Revisa '+err.join(', ')+'.';return;}const u=me();
+ DB.events.push({id:DB.nextId++,inst:u.inst,cat:N.cat,titulo:N.titulo,fecha:N.fecha,hi:N.hi,hf:N.hf||N.hi,lugar:N.lugar,cap:+N.cap,ocup:0,precio:+N.precio,req:N.req||'Ninguno',desc:N.desc||'',estado,img:DB.events.length%7});N=null;save();toast(estado=='Publicado'?'Evento publicado en la agenda':'Evento guardado como borrador');go('#/inst/eventos');}
+let RF={q:'',ev:'',estado:'Todos'};
+function vInstRes(){const u=guard('Institución');if(!u)return '';const evs=DB.events.filter(e=>e.inst==u.inst);if(!RF.ev||!evs.some(e=>e.id==RF.ev))RF.ev=evs[0]?evs[0].id:'';
+ const all=DB.res.filter(r=>r.ev==RF.ev);const list=all.filter(r=>RF.estado=='Todos'||r.estado==RF.estado).filter(r=>!RF.q||(r.code+' '+r.nombre).toLowerCase().includes(RF.q.toLowerCase()));const e=ev(RF.ev);
+ const cnt=s=>all.filter(r=>r.estado==s).length;
+ return `<div class="side">${sb('Reservas',INSTNAV)}<div class="main"><div class="top"><div><h2>Reservas</h2><div class="sub" style="margin:0">${e?esc(e.titulo)+' · '+fdate(e.fecha)+' · '+e.ocup+' de '+e.cap+' cupos ocupados':''}</div></div><span class="btn o" onclick="exportar()">Copiar lista para Excel</span></div>
+ <div style="display:flex;gap:10px;margin-bottom:14px"><input id="rq" style="width:280px" placeholder="🔍 Buscar por código o nombre" value="${esc(RF.q)}" oninput="RF.q=this.value;render();const x=document.getElementById('rq');x.focus();x.setSelectionRange(x.value.length,x.value.length)"><select onchange="RF.ev=+this.value;render()">${evs.map(x=>`<option value="${x.id}" ${x.id==RF.ev?'selected':''}>${esc(x.titulo)}</option>`).join('')}</select><select onchange="RF.estado=this.value;render()">${['Todos','Confirmada','Pendiente de pago','Asistió','Cancelada'].map(s=>`<option ${s==RF.estado?'selected':''}>${s}</option>`).join('')}</select></div>
+ <div class="kpis"><div class="kpi"><small>Confirmadas</small><b>${cnt('Confirmada')}</b></div><div class="kpi"><small>Pendientes de pago</small><b>${cnt('Pendiente de pago')}</b></div><div class="kpi"><small>Asistieron</small><b>${cnt('Asistió')}</b></div><div class="kpi"><small>Canceladas</small><b>${cnt('Cancelada')}</b></div></div>
+ <div class="box" style="background:#fff;padding:6px"><table><tr><th>Código</th><th>Visitante</th><th>Personas</th><th>Fecha de reserva</th><th>Estado</th><th>Acción</th></tr>${list.map(r=>`<tr><td><b>${r.code}</b></td><td>${esc(r.nombre)}</td><td>${r.qty}</td><td>${r.fecha}</td><td>${badge(r.estado)}</td><td>${r.estado=='Confirmada'?`<span class="btn o sm" onclick="asistio('${r.code}')">Marcar asistencia</span>`:r.estado=='Pendiente de pago'?`<span class="btn o sm" onclick="validarPago('${r.code}')">Validar pago</span>`:'—'}</td></tr>`).join('')||'<tr><td colspan=6>No hay reservas con esos filtros.</td></tr>'}</table></div></div></div>`;}
+function asistio(c){DB.res.find(r=>r.code==c).estado='Asistió';save();toast('Asistencia registrada: '+c);render();}
+function validarPago(c){DB.res.find(r=>r.code==c).estado='Confirmada';save();toast('Pago validado: '+c);render();}
+function exportar(){const rows=[['Codigo','Visitante','Personas','Fecha','Estado','Total']].concat(DB.res.filter(r=>r.ev==RF.ev).map(r=>[r.code,r.nombre,r.qty,r.fecha,r.estado,r.total]));const csv=rows.map(r=>r.join(',')).join('\n');try{navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n')).then(()=>toast('Lista copiada: pégala en Excel'),()=>toast('No se pudo copiar la lista'));}catch(e){toast('No se pudo copiar la lista');}}
+// ---- Admin
+const ADMNAV=[['Panel general','#/admin'],['Ver agenda pública','#/']];
+let newCat='';
+function vAdmin(){const u=guard('Administrador');if(!u)return '';const vis=DB.users.filter(x=>x.rol=='Visitante').length;
+ return `<div class="side">${sb('Panel general',ADMNAV)}<div class="main"><div class="top"><div><h2>Administración</h2><div class="sub" style="margin:0">Gestión de instituciones, usuarios y categorías</div></div></div>
+ <div class="kpis"><div class="kpi"><small>Instituciones activas</small><b>${DB.insts.filter(i=>i.estado=='Activa').length}</b></div><div class="kpi"><small>Visitantes registrados</small><b>${vis}</b></div><div class="kpi"><small>Eventos publicados</small><b>${DB.events.filter(e=>e.estado=='Publicado').length}</b></div><div class="kpi"><small>Reservas registradas</small><b>${DB.res.length}</b></div></div>
+ <div class="acols"><div class="box" style="background:#fff;padding:12px"><h4>Instituciones</h4><table><tr><th>Institución</th><th>Tipo</th><th>Plan</th><th>Estado</th><th></th></tr>${DB.insts.map(i=>`<tr><td><b>${esc(i.nombre)}</b></td><td>${i.tipo}</td><td>${i.plan}</td><td>${badge(i.estado)}</td><td>${i.estado=='Pendiente'?`<span class="btn sm" onclick="aprobar(${i.id})">Aprobar</span>`:''}</td></tr>`).join('')}</table></div>
+ <div class="box" style="background:#fff;padding:12px"><h4>Categorías</h4>${DB.cats.map(c=>`<div class="rowsb catrow"><span>${c}</span><span style="color:#78716C">${DB.events.filter(e=>e.cat==c).length} eventos</span></div>`).join('')}<div style="display:flex;gap:8px;margin-top:10px"><input placeholder="Nueva categoría" value="${esc(newCat)}" oninput="newCat=this.value"><span class="btn o sm" onclick="addCat()">Agregar</span></div></div></div></div></div>`;}
+function aprobar(id){inst(id).estado='Activa';save();toast('Institución aprobada');render();}
+function addCat(){const c=newCat.trim();if(!c)return toast('Escribe el nombre de la categoría');if(DB.cats.some(x=>x.toLowerCase()==c.toLowerCase()))return toast('Esa categoría ya existe');DB.cats.push(c);newCat='';save();toast('Categoría agregada');render();}
+function notFound(){return `${header('')}<div class="wrap"><div class="empty">No encontramos esta página. <a href="#/">Volver al inicio</a></div></div>`;}
+function render(){const h=location.hash||'#/';const p=h.slice(2).split('/');let html='';
+ if(p[0]==='')html=vInicio();else if(p[0]=='evento')html=vEvento(+p[1]);else if(p[0]=='reservar')html=vReservar(+p[1]);else if(p[0]=='pago')html=vPago();else if(p[0]=='confirmacion')html=vConf(p[1]);else if(p[0]=='mis-reservas')html=vMis();else if(p[0]=='login')html=vLogin();
+ else if(p[0]=='inst')html=p[1]=='eventos'?vInstEventos():p[1]=='nuevo'?vNuevo():p[1]=='reservas'?vInstRes():vInst();else if(p[0]=='admin')html=vAdmin();else html=notFound();
+ if(html)$('#app').innerHTML=html;window.scrollTo(0,0);}
+load();window.addEventListener('hashchange',render);render();
+</script></body></html>
